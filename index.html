@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário de Cadastro</title>
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Corpo da página */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    /* Contêiner do formulário */
+    .form-container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    /* Título do formulário */
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+      color: #4CAF50;
+    }
+
+    /* Estilo dos campos do formulário */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 8px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+      color: #333;
+      background-color: #f9f9f9;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus {
+      border-color: #4CAF50;
+      background-color: #fff;
+    }
+
+    /* Estilo do placeholder (Campo obrigatório) */
+    .form-group input::placeholder {
+      color: #999;
+      /* Cor apagada para indicar campo obrigatório */
+      font-style: italic;
+    }
+
+    .form-group .error-message {
+      color: red;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    /* Botão de envio */
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #4CAF50;
+      border: none;
+      border-radius: 4px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #45a049;
+    }
+
+    /* Mensagem de sucesso */
+    .success-message {
+      color: green;
+      font-size: 16px;
+      text-align: center;
+      margin-top: 20px;
+      display: none;
+    }
+
+    /* Ícone de olho para visualizar a senha */
+    .eye-icon {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    /* Responsividade para telas pequenas */
+    @media (max-width: 480px) {
+      .form-container {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .form-group input {
+        font-size: 14px;
+      }
+
+      button[type="submit"] {
+        font-size: 14px;
+      }
+    }
+  </style>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <!-- Incluindo o FontAwesome -->
+</head>
+
+<body>
+
+  <div class="form-container">
+    <h1>Cadastro de Usuário</h1>
+
+    <form id="formCadastro">
+      <div class="form-group">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" placeholder="Campo obrigatório" required>
+        <div class="error-message" id="erroNome" style="display:none;">Este campo é obrigatório.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" placeholder="Campo obrigatório" required>
+        <div class="error-message" id="erroEmail" style="display:none;">Este campo é obrigatório.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="email_confirmacao">Confirmação de E-mail:</label>
+        <input type="email" id="email_confirmacao" name="email_confirmacao" placeholder="Campo obrigatório" required>
+        <div class="error-message" id="erroEmailConfirmacao" style="display:none;">Os e-mails não coincidem.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="senha">Senha:</label>
+        <div style="position:relative;">
+          <input type="password" id="senha" name="senha" placeholder="Campo obrigatório" required>
+          <span id="eye-icon" class="eye-icon"><i class="fas fa-eye"></i></span> <!-- Ícone de olho -->
+        </div>
+        <div class="error-message" id="erroSenha" style="display:none;">Este campo é obrigatório.</div>
+        <div class="error-message" id="erroSenhaForte" style="display:none;">A senha deve ter pelo menos 8 caracteres,
+          uma letra maiúscula e um número.</div>
+      </div>
+
+      <button type="submit">Cadastrar</button>
+    </form>
+
+    <div id="mensagemSucesso" class="success-message">
+      Cadastro realizado com sucesso!
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('formCadastro').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      // Limpar mensagens de erro
+      document.getElementById('erroNome').style.display = 'none';
+      document.getElementById('erroEmail').style.display = 'none';
+      document.getElementById('erroEmailConfirmacao').style.display = 'none';
+      document.getElementById('erroSenha').style.display = 'none';
+      document.getElementById('erroSenhaForte').style.display = 'none'; // Limpar o erro de senha forte
+      document.getElementById('mensagemSucesso').style.display = 'none';
+
+      let isValid = true;
+
+      // Validação dos campos
+      if (!document.getElementById('nome').value) {
+        document.getElementById('erroNome').style.display = 'block';
+        isValid = false;
+      }
+      if (!document.getElementById('email').value) {
+        document.getElementById('erroEmail').style.display = 'block';
+        isValid = false;
+      }
+
+      // Validação de Confirmação de E-mail
+      const email = document.getElementById('email').value;
+      const emailConfirmacao = document.getElementById('email_confirmacao').value;
+      if (email !== emailConfirmacao) {
+        document.getElementById('erroEmailConfirmacao').style.display = 'block';
+        isValid = false;
+      }
+
+      // Validação da Senha Forte
+      const senha = document.getElementById('senha').value;
+      if (!senha) {
+        document.getElementById('erroSenha').style.display = 'block';
+        isValid = false;
+      } else if (senha.length < 8 || !/[A-Z]/.test(senha) || !/\d/.test(senha)) {
+        document.getElementById('erroSenhaForte').style.display = 'block'; // Mostrar a mensagem de erro de senha forte
+        isValid = false;
+      }
+
+      // Se os campos estiverem preenchidos corretamente, exibe mensagem de sucesso
+      if (isValid) {
+        document.getElementById('mensagemSucesso').style.display = 'block';
+      }
+    });
+
+    // Mostrar/ocultar a senha
+    document.getElementById('eye-icon').addEventListener('click', function () {
+      const senhaInput = document.getElementById('senha');
+      const eyeIcon = document.getElementById('eye-icon').querySelector('i');
+
+      if (senhaInput.type === 'password') {
+        senhaInput.type = 'text';  // Revela a senha
+        eyeIcon.classList.remove('fa-eye');
+        eyeIcon.classList.add('fa-eye-slash');  // Muda o ícone para o "olho cortado"
+      } else {
+        senhaInput.type = 'password';  // Oculta a senha
+        eyeIcon.classList.remove('fa-eye-slash');
+        eyeIcon.classList.add('fa-eye');  // Muda o ícone para o "olho"
+      }
+    });
+  </script>
+
+</body>
+
+</html>
